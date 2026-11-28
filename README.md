@@ -170,6 +170,12 @@ npm run build
 
 Pages のデプロイは Cloudflare ダッシュボードから GitHub 連携、または `npx wrangler pages deploy dist` で実行する。
 
+`frontend/functions/api/[[path]].ts` が `/api/*` を同一オリジンで受け、Service Binding でバックエンドへ転送する。バックエンドは本番で公開 URL（`workers.dev`・プレビュー URL）を無効にしているため、Service Binding 以外からは呼び出せない。Pages プロジェクトの Settings → Bindings で、以下の Service Binding を設定する。
+
+| 変数名 | Service |
+|---|---|
+| `BACKEND` | `todo-react-hono-rpc-backend-production` |
+
 ## 主要スクリプト一覧
 
 ### ルート
